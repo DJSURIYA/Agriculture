@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yield Data</title>
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .btn-custom {
+            display: inline-block;
+            background-color: #43a047;
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            margin: 10px 0 20px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: #66bb6a;
+            transform: translateY(-2px);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: #fff;
+            padding: 14px;
+            font-size: 1.05em;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 12px;
+            font-size: 0.95em;
+            color: #333;
+            text-align: center;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f1f8e9;
+        }
+
+        tr:hover td {
+            background-color: #dcedc8;
+        }
+
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #c8e6c9;
+        }
+
+        .timestamp {
+            font-size: 0.9em;
+            color: #757575;
+        }
+
+        /* 🔹 Google Translate styling fix */
+        #google_translate_element {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 9999;
+            transform: scale(0.85);
+            transform-origin: top right;
+        }
+
+        .goog-logo-link,
+        .goog-te-gadget span,
+        .goog-te-gadget img {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            color: transparent !important;
+        }
+
+        select.goog-te-combo {
+            background: #43a047;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            cursor: pointer;
+        }
+
+        select.goog-te-combo:hover {
+            background-color: #66bb6a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌍 Google Translate -->
+    <div id="google_translate_element"></div>
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ta',
+        layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+      }, 'google_translate_element');
+    }
+    </script>
+    <script type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+
+    <div class="container">
+        <h3>🌾 Yield Predictions</h3>
+        <a href="{% url 'Crop' %}" class="btn-custom">View Crop Predictions DB</a>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Season</th>
+                        <th>Area</th>
+                        <th>Area Units</th>
+                        <th>Production</th>
+                        <th>Production Units</th>
+                        <th>Yield Value</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in data %}
+                    <tr>
+                        <td>{{ item.crop }}</td>
+                        <td>{{ item.season }}</td>
+                        <td>{{ item.area }}</td>
+                        <td>{{ item.area_units }}</td>
+                        <td>{{ item.production }}</td>
+                        <td>{{ item.production_units }}</td>
+                        <td>{{ item.yield_value }}</td>
+                        <td class="timestamp">{{ item.timestamp|date:"Y-m-d H:i:s" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

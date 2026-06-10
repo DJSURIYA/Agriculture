@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Water Prediction Database</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      padding: 20px;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2e7d32;
+      font-size: 28px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background: linear-gradient(45deg, #2e7d32, #66bb6a);
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #e8f5e9;
+      transition: background 0.3s ease-in-out;
+    }
+
+    .safe {
+      color: #1b5e20;
+      font-weight: bold;
+      background: #c8e6c9;
+      border-radius: 6px;
+      padding: 5px 10px;
+      display: inline-block;
+    }
+
+    .notsafe {
+      color: #b71c1c;
+      font-weight: bold;
+      background: #ffcdd2;
+      border-radius: 6px;
+      padding: 5px 10px;
+      display: inline-block;
+    }
+
+    /* Empty message row */
+    td[colspan] {
+      text-align: center;
+      font-style: italic;
+      padding: 20px;
+      color: #555;
+    }
+
+    /* Fade-in effect */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* 🌍 Google Translate Styling */
+    #google_translate_element {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+      transform: scale(0.85);
+      transform-origin: top right;
+    }
+
+    .goog-logo-link,
+    .goog-te-gadget span,
+    .goog-te-gadget img {
+      display: none !important;
+    }
+
+    .goog-te-gadget {
+      color: transparent !important;
+    }
+
+    select.goog-te-combo {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    select.goog-te-combo:hover {
+      background: #43a047;
+    }
+
+    /* 📱 Mobile Responsive */
+    @media (max-width: 768px) {
+      table, th, td {
+        font-size: 11px;
+        padding: 8px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🌍 Google Translate Widget -->
+  <div id="google_translate_element"></div>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ta',
+        layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+      }, 'google_translate_element');
+    }
+  </script>
+
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+  </script>
+
+  <h1>💧 Water Quality Predictions</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Aluminium</th>
+        <th>Ammonia</th>
+        <th>Arsenic</th>
+        <th>Barium</th>
+        <th>Cadmium</th>
+        <th>Chloramine</th>
+        <th>Chromium</th>
+        <th>Copper</th>
+        <th>Fluoride</th>
+        <th>Bacteria</th>
+        <th>Viruses</th>
+        <th>Lead</th>
+        <th>Nitrates</th>
+        <th>Nitrites</th>
+        <th>Mercury</th>
+        <th>Perchlorate</th>
+        <th>Radium</th>
+        <th>Selenium</th>
+        <th>Silver</th>
+        <th>Uranium</th>
+        <th>Prediction</th>
+        <th>Date & Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in records %}
+      <tr>
+        <td>{{ record.aluminium }}</td>
+        <td>{{ record.ammonia }}</td>
+        <td>{{ record.arsenic }}</td>
+        <td>{{ record.barium }}</td>
+        <td>{{ record.cadmium }}</td>
+        <td>{{ record.chloramine }}</td>
+        <td>{{ record.chromium }}</td>
+        <td>{{ record.copper }}</td>
+        <td>{{ record.flouride }}</td>
+        <td>{{ record.bacteria }}</td>
+        <td>{{ record.viruses }}</td>
+        <td>{{ record.lead }}</td>
+        <td>{{ record.nitrates }}</td>
+        <td>{{ record.nitrites }}</td>
+        <td>{{ record.mercury }}</td>
+        <td>{{ record.perchlorate }}</td>
+        <td>{{ record.radium }}</td>
+        <td>{{ record.selenium }}</td>
+        <td>{{ record.silver }}</td>
+        <td>{{ record.uranium }}</td>
+        <td class="{% if record.is_safe == 'SAFE' %}safe{% else %}notsafe{% endif %}">
+          {{ record.is_safe }}
+        </td>
+        <td>{{ record.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="22">🌱 No records available</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaf Disease Detection</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #e6f7e6, #f0fff0);
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h2 {
+      color: #2e7d32;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-box {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .form-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .form-label {
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    .custom-file-upload {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      text-align: center;
+      background-color: #2e7d32;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.2s;
+      border: none;
+    }
+
+    .custom-file-upload:hover {
+      background-color: #1b5e20;
+      transform: scale(1.02);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .btn-success {
+      background-color: #2e7d32;
+      border: none;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .btn-success:hover {
+      background-color: #1b5e20;
+      transform: scale(1.02);
+    }
+
+    .result-card {
+      background: #ffffff;
+      border-left: 6px solid #2e7d32;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .result-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .result-card span {
+      font-weight: bold;
+      color: #1b5e20;
+    }
+
+    img {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ✅ Google Translate styling fix */
+    #google_translate_element {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 10000;
+      transform: scale(0.8);
+      transform-origin: top right;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 6px;
+      padding: 3px;
+      pointer-events: auto;
+    }
+
+    .goog-te-gadget {
+      font-size: 0 !important;
+    }
+
+    .goog-te-gadget img {
+      display: none !important;
+    }
+
+    .goog-te-combo {
+      font-size: 12px !important;
+      padding: 3px !important;
+      border-radius: 5px;
+      border: 1px solid #2e7d32;
+      background: white;
+      cursor: pointer;
+    }
+
+    /* Mobile-friendly spacing */
+    @media (max-width: 576px) {
+      .form-box {
+        padding: 20px 15px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      .btn-success {
+        font-size: 16px;
+        padding: 10px;
+      }
+      #google_translate_element {
+        transform: scale(0.7);
+        top: 5px;
+        right: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Translate -->
+  <div id="google_translate_element"></div>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ta',
+        layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <div class="main-container">
+    <h2>🌿 Leaf Disease Detection</h2>
+
+    <form method="post" enctype="multipart/form-data" class="form-box" id="leafForm">
+      {% csrf_token %}
+      <div class="mb-3 text-center">
+        <label for="leaf_image" class="form-label">Upload Leaf Image</label>
+        <label class="custom-file-upload" for="leaf_image">📤 Choose Leaf Image</label>
+        <input type="file" name="leaf_image" id="leaf_image" accept="image/*" required onchange="showFileName(event)">
+        <small id="file-name" class="text-success mt-2 d-block"></small>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Detect Disease</button>
+    </form>
+
+    {% if image_url %}
+    <div class="mt-4 text-center">
+      <h5 class="text-success fw-bold mb-3">Uploaded Image:</h5>
+      <img src="{{ image_url }}" alt="Leaf Image" class="img-fluid rounded shadow">
+    </div>
+    {% endif %}
+
+    {% if points %}
+    <div class="mt-5">
+      <h4 class="text-center text-success mb-4">🌱 Analysis Result</h4>
+      {% for point in points %}
+      <div class="result-card">
+        <span>{{ forloop.counter }}.</span> {{ point }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    // Show selected file name
+    function showFileName(event) {
+      const file = event.target.files[0];
+      if (file) {
+        document.getElementById("file-name").textContent = "✅ " + file.name;
+      } else {
+        document.getElementById("file-name").textContent = "";
+      }
+    }
+
+    // Prevent Google Translate overlay blocking clicks on mobile
+    document.addEventListener('touchstart', function(e) {
+      if (e.target.tagName === 'LABEL' || e.target.tagName === 'INPUT') {
+        e.target.click();
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fertilizer Prediction Database</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-image: url('https://static1.backyardbossimages.com/wordpress/wp-content/uploads/2022/05/Untitled-design-7.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      font-family: 'Poppins', sans-serif;
+      color: #2e7d32;
+    }
+
+    .container {
+      width: 90%;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    h3 {
+      color: #ffffff;
+      font-size: 28px;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+      letter-spacing: 1px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: center;
+      font-size: 14px;
+      border: 1px solid #e0e0e0;
+    }
+
+    th {
+      background: linear-gradient(45deg, #2e7d32, #66bb6a);
+      color: white;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      color: #333;
+    }
+
+    tr:nth-child(even) {
+      background: #f1f8e9;
+    }
+
+    tr:hover {
+      background: #c8e6c9;
+      transform: scale(1.01);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .timestamp {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* 🌍 Google Translate Widget Styling */
+    #google_translate_element {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+      transform: scale(0.85);
+      transform-origin: top right;
+    }
+
+    .goog-logo-link,
+    .goog-te-gadget span,
+    .goog-te-gadget img {
+      display: none !important;
+    }
+
+    .goog-te-gadget {
+      color: transparent !important;
+    }
+
+    select.goog-te-combo {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    select.goog-te-combo:hover {
+      background: #43a047;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🌍 Google Translate -->
+  <div id="google_translate_element"></div>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ta',
+        layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+      }, 'google_translate_element');
+    }
+  </script>
+
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+  </script>
+
+  <div class="container">
+    <h3>🌱 Fertilizer Prediction Records</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Soil Color</th>
+            <th>Nitrogen</th>
+            <th>Phosphorus</th>
+            <th>Potassium</th>
+            <th>pH</th>
+            <th>Rainfall</th>
+            <th>Temperature</th>
+            <th>Crop</th>
+            <th>Output</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in data %}
+          <tr>
+            <td>{{ record.Soil_color }}</td>
+            <td>{{ record.Nitrogen }}</td>
+            <td>{{ record.Phosphorus }}</td>
+            <td>{{ record.Potassium }}</td>
+            <td>{{ record.pH }}</td>
+            <td>{{ record.Rainfall }}</td>
+            <td>{{ record.Temperature }}</td>
+            <td>{{ record.Crop }}</td>
+            <td>{{ record.actual_output }}</td>
+            <td class="timestamp">{{ record.timestamp|date:"Y-m-d H:i:s" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

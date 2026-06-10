@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Prediction Table</title>
+  <style>
+    body {
+      background-color: #e8f5e9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      background-color: #ffffff;
+      padding: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background-color: #388e3c;
+      color: white;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: center;
+      border-bottom: 1px solid #c8e6c9;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f1f8e9;
+    }
+
+    tbody tr:hover {
+      background-color: #dcedc8;
+      transform: scale(1.01);
+      transition: 0.2s;
+    }
+
+    .label-column {
+      font-weight: bold;
+      color: #2e7d32;
+      text-transform: capitalize;
+    }
+
+    .timestamp-column {
+      color: #555;
+      font-size: 13px;
+    }
+
+    /* ✅ Google Translate size fix */
+    #google_translate_element {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+      transform: scale(0.8);
+      transform-origin: top right;
+    }
+
+    .goog-te-gadget {
+      font-size: 0 !important;
+    }
+
+    .goog-te-gadget img {
+      display: none !important;
+    }
+
+    .goog-te-combo {
+      font-size: 12px !important;
+      padding: 3px !important;
+      border-radius: 5px;
+      border: 1px solid #2e7d32;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      th, td {
+        padding: 10px;
+        font-size: 0.85rem;
+      }
+
+      #google_translate_element {
+        transform: scale(0.7);
+        top: 5px;
+        right: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Translate -->
+  <div id="google_translate_element"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ta',
+        layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <h2>🌾 Crop Prediction Results</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nitrogen</th>
+          <th>Phosphorus</th>
+          <th>Potassium</th>
+          <th>Temperature (°C)</th>
+          <th>Humidity (%)</th>
+          <th>pH</th>
+          <th>Rainfall (mm)</th>
+          <th>Predicted Crop</th>
+          <th>Date & Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in data %}
+        <tr>
+          <td>{{ record.nitrogen }}</td>
+          <td>{{ record.phosphorus }}</td>
+          <td>{{ record.potassium }}</td>
+          <td>{{ record.temperature }}</td>
+          <td>{{ record.humidity }}</td>
+          <td>{{ record.ph }}</td>
+          <td>{{ record.rainfall }}</td>
+          <td class="label-column">{{ record.label }}</td>
+          <td class="timestamp-column">{{ record.timestamp|date:"Y-m-d H:i:s" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
